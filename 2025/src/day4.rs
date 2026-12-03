@@ -1,7 +1,7 @@
 fn parse(input: String) -> Vec<Vec<char>> {
 	let mut result = vec!();
 	for line in input.split("\n") {
-        result.push(line.chars().collect());
+		result.push(line.chars().collect());
 	}
 	result
 }
