@@ -101,3 +101,28 @@ pub fn part1(input: String) -> u32 {
 
 	numbers.iter().sum()
 }
+
+pub fn part2(input: String) -> u32 {
+	let operators = parse(input);
+	let mut numbers = HashSet::new();
+	numbers.insert(0);
+
+	loop {
+		let mut new_numbers = HashSet::new();
+		for number in &numbers {
+			new_numbers.insert(*number);
+			for operator in &operators {
+				let result = apply(*number, *operator);
+				if result <= 9999 {
+					new_numbers.insert(result);
+				}
+			}
+		}
+		if numbers.len() == new_numbers.len() {
+			break; //No new numbers inserted, so no new numbers are possible.
+		}
+		numbers = new_numbers;
+	}
+
+	numbers.iter().sum()
+}
