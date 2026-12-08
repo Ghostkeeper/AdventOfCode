@@ -23,8 +23,7 @@ fn parse(input: String) -> HashMap<usize, HashSet<usize>> {
 	result //Adjacency graph
 }
 
-pub fn part1(input: String) -> usize {
-	let mut graph = parse(input);
+fn create_grid(mut graph: HashMap<usize, HashSet<usize>>) -> Vec<Vec<usize>> {
 	let orig_graph = graph.clone();
 
 	let width = graph.len().isqrt();
@@ -67,5 +66,47 @@ pub fn part1(input: String) -> usize {
 		}
 	}
 
-	grid[width / 2][width / 2]
+	grid
+}
+
+pub fn part1(input: String) -> usize {
+	let graph = parse(input);
+	let grid = create_grid(graph);
+
+	grid[grid.len() / 2][grid[0].len() / 2]
+}
+
+fn coords_of(node: usize, grid: &Vec<Vec<usize>>) -> (usize, usize) {
+	for x in 0..grid.len() {
+		for y in 0..grid[x].len() {
+			if grid[x][y] == node {
+				return (x, y);
+			}
+		}
+	}
+	panic!("Couldn't find {} in the grid", node);
+}
+
+pub fn part2(input: String) -> usize {
+	let graph = parse(input);
+	let grid = create_grid(graph);
+
+	let pos1 = coords_of(1, &grid);
+	let pos2 = coords_of(2, &grid);
+	let pos3 = coords_of(3, &grid);
+
+	let translation = (47 - pos1.0 as i32, 30 - pos1.1 as i32);
+	let delta12 = (pos1.0 as i32 - pos2.0 as i32, pos1.1 as i32 - pos2.1 as i32);
+	let target_delta12 = (47i32 - 29, 30i32 - 59);
+	let delta13 = (pos1.0 as i32 - pos3.0 as i32, pos1.1 as i32 - pos3.1 as i32);
+	let target_delta13 = (47i32 - 56, 30i32 - 35);
+
+	//Run this program a bunch of times until the random orientation of the grid happens to match up to this.
+	assert_eq!(delta12, target_delta12);
+	assert_eq!(delta13, target_delta13);
+	let pos2026 = coords_of(2026, &grid);
+
+	let result = (pos2026.0 as i32 + translation.0, pos2026.1 as i32 + translation.1);
+	println!("RESULT: {:?}", result);
+	0
 }
