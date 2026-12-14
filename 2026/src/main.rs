@@ -19,7 +19,7 @@ static GLOBAL: Jemalloc = Jemalloc;
 fn main() {
 	let contents = fs::read_to_string("inputs/day9_1.txt").expect("File should exist.");
 	let start = Instant::now();
-	let answer = day9::part1(contents);
+	let answer = day9::part2(contents);
 	let elapsed = start.elapsed();
 	println!("ANSWER: {}", answer);
 	println!("Elapsed time: {:.2?}", elapsed);
