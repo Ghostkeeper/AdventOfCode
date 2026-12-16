@@ -16,9 +16,9 @@ mod day8;
 static GLOBAL: Jemalloc = Jemalloc;
 
 fn main() {
-	let contents = fs::read_to_string("inputs/day8_1.txt").expect("File should exist.");
+	let contents = fs::read_to_string("inputs/day8_0.txt").expect("File should exist.");
 	let start = Instant::now();
-	let answer = day8::part1(contents);
+	let answer = day8::part2(contents);
 	let elapsed = start.elapsed();
 	println!("ANSWER: {}", answer);
 	println!("Elapsed time: {:.2?}", elapsed);
