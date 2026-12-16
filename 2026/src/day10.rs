@@ -1,13 +1,13 @@
 use std::cmp::Ordering;
 use std::collections::BinaryHeap;
 
-fn parse(input: String) -> (Vec<Vec<Vec<char>>>, Vec<(usize, usize)>, Vec<(usize, usize)>) {
-	let mut result = vec!();
-	let mut robots = vec!();
-	let mut targets = vec!();
+fn parse(input: String) -> Vec<(Vec<Vec<char>>, Vec<(usize, usize)>, Vec<(usize, usize)>)> {
+	let mut regions = vec!();
 
 	for region in input.split("\n\n") {
 		let mut grid = vec!();
+		let mut robots = vec!();
+		let mut targets = vec!();
 		for (y, line) in region.split("\n").enumerate() {
 			let mut line_vec = vec!();
 			for (x, character) in line.chars().enumerate() {
@@ -23,10 +23,10 @@ fn parse(input: String) -> (Vec<Vec<Vec<char>>>, Vec<(usize, usize)>, Vec<(usize
 			}
 			grid.push(line.chars().collect());
 		}
-		result.push(grid);
+		regions.push((grid, robots, targets));
 	}
 
-	(result, robots, targets)
+	regions
 }
 
 #[derive(Copy, Clone, Eq, PartialEq)]
@@ -50,10 +50,10 @@ impl PartialOrd for Robot {
 }
 
 pub fn part1(input: String) -> u32 {
-	let (regions, robots, targets) = parse(input);
+	let regions = parse(input);
 	println!("Regions: {:?}", regions);
 
-	for region in regions {
+	for (grid, robots, targets) in regions {
 		
 	}
 
